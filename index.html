@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dossier en cours</title>
+<meta name="theme-color" content="#0b0714">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Dossier">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&family=Courier+Prime:wght@400;700&display=swap">
+<style>
+:root{--nuit:#101418;--pl:#1a2026;--li:#303942;--tx:#eef1f3;--g:#a3aeb8;--j:#f2cf1d;--r:#ff7a6b;--pa:#f6f3ea;--en:#23262b;color-scheme:dark}
+*{box-sizing:border-box}html,body{margin:0;background:var(--nuit);color:var(--tx);font:400 17px/1.5 Barlow,system-ui,sans-serif;-webkit-text-size-adjust:100%}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;text-align:left;cursor:pointer}button:focus-visible,input:focus-visible+span{outline:3px solid var(--j);outline-offset:2px}
+h1,h2,h3,.cd{font-family:"Barlow Condensed",system-ui,sans-serif;line-height:1.08;margin:0}p{margin:0 0 12px}
+#app{max-width:640px;margin:0 auto;padding:calc(14px + env(safe-area-inset-top)) 16px calc(96px + env(safe-area-inset-bottom));min-height:100vh}
+.tete{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;padding-bottom:14px;border-bottom:1px solid var(--li)}
+.tete h1{font-size:29px;font-weight:700}.tete small{color:var(--g);font-size:14px;display:block;margin-top:3px}
+.jr{text-align:right;flex:none}.jr b{font:700 34px/1 "Barlow Condensed",sans-serif;color:var(--j)}.jr span{color:var(--g);font-size:14px}
+.etat{margin:20px 0 22px}.etat h2{font-size:26px;font-weight:600}.etat p{color:var(--g);margin:5px 0 0}
+.jour{font:600 17px "Barlow Condensed",sans-serif;color:var(--g);margin:24px 0 4px}
+.lg{display:flex;gap:12px;align-items:center;width:100%;padding:14px 0;border-bottom:1px solid var(--li);min-height:64px}
+.lg>span:nth-child(2){flex:1;min-width:0}.lg b{display:block;font-weight:600;line-height:1.25}.lg small{color:var(--g);font-size:14px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pt{width:9px;height:9px;border-radius:50%;flex:none;background:transparent}.neuf .pt{background:var(--j)}.lg time{color:var(--g);font-size:14px;flex:none}
+.av{width:46px;height:46px;border-radius:50%;background:#3a4650;display:grid;place-items:center;font:600 18px "Barlow Condensed",sans-serif;flex:none;overflow:hidden}.av img{width:100%;height:100%;object-fit:cover}
+nav{position:fixed;left:0;right:0;bottom:0;background:#151a1f;border-top:1px solid var(--li);display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom);z-index:5}
+nav button{flex:1;max-width:128px;text-align:center;padding:9px 2px 10px;color:var(--g);font-size:13px;position:relative}nav button svg{display:block;margin:0 auto 3px;width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+nav .on{color:var(--j);font-weight:600}nav i{position:absolute;top:5px;left:calc(50% + 8px);background:var(--j);color:#111;font:700 12px/18px Barlow,sans-serif;min-width:18px;border-radius:9px;padding:0 4px}
+.ret{color:var(--j);padding:10px 12px 10px 0;margin-bottom:6px;font-weight:600}
+.papier{background:var(--pa);color:var(--en);padding:22px 18px 24px;border-radius:3px;font:400 16.5px/1.5 "Courier Prime",Courier,monospace;overflow-wrap:anywhere}
+.papier .src{font-size:14px;border-bottom:2px solid var(--en);padding-bottom:8px;margin-bottom:14px}.papier h2{font-size:27px;margin-bottom:16px}
+.papier table{width:100%;border-collapse:collapse;margin:4px 0 14px}.papier td{border-bottom:1px solid #c9c3b2;padding:7px 10px 7px 0;vertical-align:top;height:40px}.papier td:first-child{white-space:nowrap}.papier .main{font-style:italic;font-weight:700;color:#24407a}
+.papier svg,.papier>img,.papier .med img{width:100%;display:block;margin:0 0 14px}.papier :last-child{margin-bottom:0}
+.btn{display:block;width:100%;text-align:center;background:var(--j);color:#14171a;font-weight:600;padding:14px 16px;border-radius:8px;min-height:50px}.btn.sec{background:transparent;border:1px solid #596571;color:var(--tx)}.btn:disabled{opacity:.45}
+.papier .btn{font-family:Barlow,sans-serif;margin-bottom:16px;background:var(--en);color:#fff}
+.fil{display:flex;flex-direction:column;gap:6px;padding-top:8px}.fil .j{align-self:center;color:var(--g);font-size:14px;margin:12px 0 4px}
+.bu{max-width:82%;padding:8px 12px 6px;border-radius:5px 15px 15px;background:#27313a;align-self:flex-start;line-height:1.38}.bu.moi{align-self:flex-end;background:#0b5a4c;border-radius:15px 5px 15px 15px}.bu small{display:block;text-align:right;font-size:12px;color:#c3ccd3}
+.depo{border-left:0;font-size:18px;margin:14px 0}.prof{display:flex;gap:16px;align-items:center;margin:8px 0 16px}.prof .av{width:84px;height:84px;font-size:30px}.prof h2{font-size:30px}.prof p{margin:4px 0 0;color:var(--g)}
+.st{font-size:21px;font-weight:600;margin:22px 0 8px}
+.act{display:block;width:100%;background:var(--pl);border:1px solid var(--li);border-radius:8px;padding:14px;margin-bottom:10px}.act b{display:block;font-weight:600}.act small{color:var(--g);font-size:15px}.act.pris{border-color:var(--j)}.act:disabled{cursor:default}.act:disabled:not(.pris){opacity:.5}.act .btn{margin-top:12px}
+fieldset{border:0;padding:0;margin:0 0 26px}legend{font:600 23px/1.15 "Barlow Condensed",sans-serif;padding:0;margin-bottom:10px}
+fieldset label{display:block;position:relative;margin-bottom:8px}fieldset input{position:absolute;opacity:0}fieldset span{display:block;padding:13px 14px;border:1px solid var(--li);border-radius:8px;background:var(--pl)}fieldset input:checked+span{border-color:var(--j);background:#37341f;font-weight:600}
+.tampon{display:inline-block;border:4px solid currentColor;padding:8px 16px 10px;font:700 34px/1 "Barlow Condensed",sans-serif;transform:rotate(-3deg);margin:20px 0 18px}.ok{color:#7fd6a5}.ko{color:var(--r)}
+.rep{padding:14px 0;border-bottom:1px solid var(--li)}.rep p{margin:4px 0 0}.rep .g{color:var(--g)}
+.test{margin-top:34px;padding:14px;border:1px dashed #596571;border-radius:8px}.test p{font-size:15px;color:var(--g)}.test .btn+.btn{margin-top:8px}
+.att{padding:70px 0;text-align:center;color:var(--g)}.att h1{color:var(--tx);font-size:34px;margin-bottom:10px}
+#toast{position:fixed;left:16px;right:16px;bottom:calc(84px + env(safe-area-inset-bottom));background:var(--tx);color:#14171a;border-radius:8px;padding:12px 16px;text-align:center;max-width:608px;margin:auto;z-index:9}#toast[hidden]{display:none}
+body.oc{cursor:progress}body.oc .btn,body.oc .act{pointer-events:none}
+#app{padding-top:calc(14px + env(safe-area-inset-top))}
+nav button{max-width:110px;font-size:12px}
+.bd{background:var(--pl);border:1px solid var(--li);border-radius:10px;padding:14px;margin:0 0 18px}.bd b{display:block;margin-bottom:4px}.bd p{color:var(--g);font-size:15px;margin:0 0 10px}.bd p:last-child{margin:0}.bd .btn{margin-top:4px}
+.code{display:block;width:100%;margin:18px 0 12px;padding:14px;font:600 28px/1 "Courier Prime",monospace;letter-spacing:.25em;text-align:center;text-transform:uppercase;background:var(--pl);color:var(--tx);border:1px solid #596571;border-radius:8px}
+.filw{display:flex;flex-direction:column;gap:6px;padding:8px 0 90px}.fm{max-width:84%;align-self:flex-start;background:#27313a;border-radius:5px 15px 15px;padding:7px 12px 6px;line-height:1.38}
+.fm.moi{align-self:flex-end;background:#0b5a4c;border-radius:15px 5px 15px 15px}.fm.mj{align-self:center;max-width:92%;background:#37341f;border:1px solid #6d6223;border-radius:10px}
+.fm .a{display:block;font-size:13px;font-weight:600;color:var(--j)}.fm.moi .a{display:none}.fm small{display:block;text-align:right;font-size:12px;color:#c3ccd3}
+.fm .rf{display:block;width:100%;margin:4px 0 2px;padding:8px 10px;border-radius:6px;background:#0006;font-size:14px}.fm .rf b{color:var(--j)}
+.saisie{position:fixed;left:0;right:0;bottom:calc(58px + env(safe-area-inset-bottom));background:#151a1f;border-top:1px solid var(--li);padding:8px 12px;z-index:4}
+.saisie div{max-width:616px;margin:auto;display:flex;gap:8px;align-items:flex-end}.saisie textarea{flex:1;resize:none;min-height:44px;max-height:120px;background:var(--pl);color:var(--tx);border:1px solid #596571;border-radius:20px;padding:11px 14px;font:inherit;font-size:16px}
+.saisie button{width:44px;height:44px;border-radius:50%;background:var(--j);color:#14171a;display:grid;place-items:center;flex:none}.saisie button svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.saisie .ctx{font-size:13px;color:var(--g);max-width:616px;margin:0 auto 6px;display:flex;justify-content:space-between;gap:10px}.saisie .ctx button{width:auto;height:auto;background:none;color:var(--j);border-radius:0}
+.part{display:block;width:100%;margin:14px 0 0;text-align:center;padding:13px;border:1px solid #596571;border-radius:8px;font-weight:600}
+.vide{color:var(--g);text-align:center;padding:40px 10px}
+/* Ambiance « nuit néon » (Miami) */
+:root{--nuit:#0b0714;--pl:#ffffff0d;--li:#ffffff1f;--tx:#efe9ff;--g:#b9a9d9;--j:#ff3ea5;--t:#22e4d4}
+body{background:radial-gradient(120% 50% at 100% 0,#3a0f4a 0,transparent 60%) fixed,radial-gradient(90% 45% at 0 100%,#063a44 0,transparent 60%) fixed,#0b0714}
+.tete h1{text-transform:uppercase;font-weight:700;text-shadow:0 0 18px #ff3ea566}.tete small,.jour,.bd b,.carte small{color:var(--t)}
+.jr b{text-shadow:0 0 12px #ff3ea5aa}.btn{background:var(--j);color:#fff}.btn.sec{background:transparent}
+nav{background:#0b0714ee;border-top-color:#ffffff1a;backdrop-filter:blur(10px)}nav i{background:var(--j);color:#fff}
+.neuf .pt{background:var(--j);box-shadow:0 0 8px var(--j)}.av{background:linear-gradient(135deg,#ff3ea5,#7a3cff);color:#fff}
+.papier{box-shadow:0 0 0 1px #ff3ea5,0 0 22px #ff3ea544}.bu.moi,.fm.moi{background:#5a1f5f}.fm.mj{background:#063a44;border-color:#22e4d4}.fm .a{color:var(--t)}
+.act.pris,fieldset input:checked+span{border-color:var(--j)}fieldset input:checked+span{background:#3a0f4a}.saisie{background:#0b0714f0}.saisie button{background:var(--j);color:#fff}
+.lg{border-bottom-color:#ffffff1a}
+.menu{display:grid;gap:14px;margin:18px 0 16px}
+.jaq{position:relative;display:flex;flex-direction:column;justify-content:flex-end;width:100%;min-height:160px;border-radius:16px;padding:16px;background:radial-gradient(90% 90% at 100% 0,#5a1f5f 0,transparent 70%),linear-gradient(135deg,#2a0c38,#063a44);background-size:cover;background-position:center;border:1px solid #ffffff26;box-shadow:0 0 24px #ff3ea522}
+.jt{font:700 26px/1.02 "Barlow Condensed",sans-serif;text-transform:uppercase;text-shadow:0 0 14px #ff3ea588}.js{color:var(--t);font-size:14px;margin-top:3px}.jj{color:var(--g);font-size:14px;margin-top:8px}
+.jaq i{position:absolute;top:12px;right:12px;background:var(--j);color:#fff;font:600 13px/1 Barlow,sans-serif;padding:6px 10px;border-radius:14px;font-style:normal;box-shadow:0 0 10px #ff3ea588}
+nav[hidden]{display:none}
+.lab{display:block;color:var(--t);font-size:14px;margin:18px 0 8px}.champ{display:block;width:100%;padding:13px 14px;font:inherit;font-size:17px;background:var(--pl);color:var(--tx);border:1px solid #596571;border-radius:8px}
+.ecus{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:24px}.ecu{padding:16px 10px;text-align:center;border:1px solid var(--li);border-radius:12px;background:var(--pl);font-weight:600;font-size:16px}
+.ecu.on{border-color:var(--j);background:#3a0f4a;box-shadow:0 0 14px #ff3ea566}
+.med img{cursor:zoom-in;border-radius:2px}.zoom{position:fixed;inset:0;background:#000e;z-index:20;display:flex;align-items:center;justify-content:center;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);cursor:zoom-out}.zoom img{max-width:100%;max-height:100%;object-fit:contain}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:4px 0 8px}.stb{padding:12px 8px;text-align:center;border:1px solid var(--li);border-radius:10px;background:var(--pl);font-weight:600;font-size:15px}
+.stb.on.creuser{border-color:#f2c14e;background:#3a3214}.stb.on.suspect{border-color:#ff9f43;background:#3d2410}.stb.on.innocent{border-color:#3ddc97;background:#0f3527}.stb.on.coupable{border-color:var(--j);background:#3a0f4a;box-shadow:0 0 12px #ff3ea566}
+.pst{flex:none;font:600 12px/1 Barlow,sans-serif;font-style:normal;padding:6px 8px;border-radius:12px;border:1px solid var(--li);white-space:nowrap}.pst.creuser{color:#f2c14e}.pst.suspect{color:#ff9f43}.pst.innocent{color:#3ddc97}.pst.coupable{color:#fff;background:var(--j);border-color:var(--j)}
+.lg.inno{opacity:.55}.petit{font-size:14px}.notes{resize:vertical;min-height:96px;font-size:16px;line-height:1.4}
+</style>
+<script src="config.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-messaging-compat.js"></script>
+</head><body><main id="app"><div class="att">Ouverture du dossier…</div></main><nav id="nav" hidden></nav><div id="toast" role="status" hidden></div>
+<script>const P = new URLSearchParams(location.search);
+const propre = c => String(c || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+const HIST = (CFG.histoires && CFG.histoires.length) ? CFG.histoires : [{ id: 'principal', titre: '', api: CFG.API }];
+const hist = id => HIST.find(h => h.id === id);
+let CODES = {};
+try { CODES = JSON.parse(localStorage.getItem('codes') || '{}') || {}; const a = localStorage.getItem('code'); if (a && !Object.keys(CODES).length) CODES[HIST[0].id] = a; } catch (e) {}
+Object.keys(CODES).forEach(k => { if (!hist(k)) delete CODES[k]; });
+if (window.MOCK_CODE && !Object.keys(CODES).length) HIST.forEach(h => { CODES[h.id] = window.MOCK_CODE; });
+const garderCodes = () => { try { localStorage.setItem('codes', JSON.stringify(CODES)); } catch (e) {} };
+let H = null, CODE = '', NB = {}, APERCUS = {};
+let ecChoisi = '', V = null, onglet = new URLSearchParams(location.search).get('vue') === 'fil' ? 'fil' : 'dossier', ouvert = null, choisi = null, reps = {}, med = {}, partage = null, brouillon = '', installEvt = null, swReg = null;
+const $ = s => document.querySelector(s);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const ini = n => n.replace(/[^\p{L} .]/gu, '').split(/[ .]+/).filter(Boolean).map(m => m[0]).join('').slice(0, 2).toUpperCase();
+const heure = t => new Date(t).toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Paris' }).replace(':', ' h ');
+const jourCle = t => new Date(t).toLocaleDateString('fr-CA', { timeZone: 'Europe/Paris' });
+const quand = t => { const d = Math.round((Date.parse(jourCle(t)) - Date.parse(jourCle(V.now))) / 864e5); return (d === 0 ? "aujourd'hui" : d === 1 ? 'demain' : 'dans ' + d + ' jours') + ' à ' + heure(t); };
+const IOS = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+const SEUL = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+const PUSH = 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window;
+const IC = { dossier: '<path d="M3 7h6l2 2h10v10H3z"/>', messages: '<path d="M4 5h16v11H10l-5 4v-4H4z"/>', fil: '<circle cx="8" cy="9" r="3"/><circle cx="16" cy="9" r="3"/><path d="M2 20c.6-3.4 2.8-5 6-5s5.4 1.6 6 5M14 15.2c.6-.1 1.3-.2 2-.2 3.2 0 5.4 1.6 6 5"/>', suspects: '<circle cx="12" cy="8" r="4"/><path d="M4 21c1-5 4-7 8-7s7 2 8 7"/>', action: '<circle cx="10" cy="10" r="6"/><path d="M15 15l6 6"/>', verdict: '<path d="M6 3h12v18H6zM9 8h6M9 12h6M9 16h3"/>' };
+const ST = { creuser: ['🔍', 'À creuser'], suspect: ['⚠️', 'Suspect'], innocent: ['✅', 'Innocent'], coupable: ['🎯', 'Coupable'] };
+const NOM = { dossier: 'Dossier', messages: 'Messages', fil: 'Équipe', suspects: 'Suspects', action: 'Action', verdict: 'Verdict' };
+
+function toast(t) { const e = $('#toast'); e.textContent = t; e.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(() => { e.hidden = true; }, 3500); }
+function rpc(op, arg, h, code) {
+  h = h || H; code = code || CODE; const x = hist(h);
+  if (window.MOCK) return window.MOCK(h, code, op, arg);
+  if (!x || !/^https:/.test(x.api || '')) return Promise.reject(new Error('config'));
+  return fetch(x.api, { method: 'POST', body: JSON.stringify({ code: code, op: op, arg: arg }) })
+    .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(r => { if (r && r.erreur) throw new Error(r.erreur); return r; });
+}
+function appel(op, arg, fin, discret) {
+  if (!discret) document.body.classList.add('oc');
+  const h0 = H;
+  return rpc(op, arg).then(r => {
+    document.body.classList.remove('oc');
+    if (H !== h0) { if (r && !r.refus) { APERCUS[h0] = r; compter(h0, r); } pastille(); return; }
+    if (discret && V && r && !r.refus && r.pieces) r.pieces.forEach(p => { if (V.pieces && V.pieces.some(q => q.id === p.id && q.vu)) p.vu = true; });
+    V = r;
+    if (r && r.refus) { delete CODES[H]; garderCodes(); return accueil("Ce code n'est plus valable pour cette enquête."); }
+    compter(H, r);
+    if (fin) fin();
+    if (discret && onglet !== 'fil') { barre(); pastille(); } else rendre();
+  }).catch(err => {
+    document.body.classList.remove('oc');
+    if (V) { if (!discret) toast('La connexion a échoué. Réessayez.'); }
+    else $('#app').innerHTML = '<div class="att"><h1>Connexion impossible</h1><p>' + (err.message === 'config' ? "L'application n'est pas encore reliée à son serveur (fichier config.js)." : 'Vérifiez le réseau, puis réessayez.') + '</p><button class="btn" data-go="relire">Réessayer</button></div>';
+  });
+}
+function marquer(ps) { const ids = ps.filter(p => !p.vu).map(p => { p.vu = true; return p.id; }); if (ids.length) { appel('vu', ids, null, true); pastille(); } }
+function charger(genre, id) {
+  const k = genre + id, pose = () => document.querySelectorAll('[data-med="' + k + '"]').forEach(e => { e.innerHTML = /^data:audio/.test(med[k]) ? '<audio controls style="width:100%" src="' + med[k] + '"></audio>' : '<img alt="" src="' + med[k] + '">'; });
+  if (med[k]) return pose();
+  rpc('media', [genre, id]).then(r => { if (r && r.data) { med[k] = r.data; pose(); } }).catch(() => toast("La photo ou le son n'a pas pu être chargé."));
+}
+function filNonLus() { return V && V.fil ? V.fil.filter(m => !m.moi && m.n > V.filVu).length : 0; }
+function compter(id, v) { if (v && !v.refus) NB[id] = (v.pieces ? v.pieces.filter(p => !p.vu).length : 0) + (v.fil ? v.fil.filter(m => !m.moi && m.n > (v.filVu || 0)).length : 0); }
+function pastille() {
+  if (H && V) compter(H, V);
+  if (!navigator.setAppBadge) return;
+  const n = Object.keys(NB).filter(k => CODES[k]).reduce((t, k) => t + NB[k], 0);
+  (n ? navigator.setAppBadge(n) : navigator.clearAppBadge()).catch(() => {});
+}
+function fils() {
+  const f = {};
+  (V.pieces || []).filter(p => p.type === 'messages').forEach(p => { const k = p.source + '|' + p.titre; (f[k] = f[k] || { k: k, tel: p.source, nom: p.titre, ps: [] }).ps.push(p); });
+  return Object.values(f);
+}
+function onglets() { return V.jour < 1 ? ['fil'] : V.equipiers && V.equipiers.length || V.fil.length ? Object.keys(NOM) : Object.keys(NOM).filter(k => k !== 'fil'); }
+function barre() {
+  const n = { dossier: (V.pieces || []).filter(p => p.type !== 'messages' && !p.vu).length, messages: V.pieces ? fils().filter(f => f.ps.some(p => !p.vu)).length : 0, fil: filNonLus() };
+  $('#nav').hidden = false;
+  $('#nav').innerHTML = onglets().map(k => '<button data-tab="' + k + '" class="' + (onglet === k ? 'on' : '') + '"' + (onglet === k ? ' aria-current="page"' : '') + '><svg viewBox="0 0 24 24" aria-hidden="true">' + IC[k] + '</svg>' + (k === 'action' && V.onglet ? esc(V.onglet) : NOM[k]) + (n[k] ? '<i>' + n[k] + '</i>' : '') + '</button>').join('');
+}
+function tete() { return (HIST.length > 1 ? '<button class="ret" data-go="menu">‹ Mes enquêtes</button>' : '') + '<header class="tete"><div><h1>' + esc(V.titre) + '</h1><small>' + esc(V.lieu) + '</small></div>' + (V.jour >= 1 ? '<div class="jr"><b>Jour ' + Math.min(V.jour, V.duree) + '</b> <span>sur ' + V.duree + '</span></div>' : '') + '</header>'; }
+const RET = '<button class="ret" data-go="retour">‹ Retour</button>';
+
+/* Encadré alertes et installation */
+function bandeau() {
+  if (window.MOCK_SANS_BANDEAU) return '';
+  if (IOS && !SEUL) return '<div class="bd"><b>Installez le dossier sur votre iPhone</b><p>Dans Safari, touchez le bouton Partager, puis « Sur l\'écran d\'accueil ». Ouvrez ensuite le jeu depuis la nouvelle icône : c\'est là que vous recevrez les alertes.</p></div>';
+  let h = '';
+  if (!SEUL && installEvt) h += '<div class="bd"><b>Installez le dossier sur votre téléphone</b><p>Il aura sa propre icône, comme une application.</p><button class="btn" data-go="installer">Installer l\'application</button></div>';
+  if (!PUSH) return h;
+  if (Notification.permission === 'default') h += '<div class="bd"><b>Soyez prévenu·e de chaque nouvelle pièce</b><p>Une notification arrive dès qu\'un élément est versé au dossier, ou qu\'un équipier écrit.</p><button class="btn" data-go="alertes">Activer les alertes</button></div>';
+  else if (Notification.permission === 'denied') h += '<div class="bd"><p>Les alertes sont coupées. Pour les retrouver, autorisez les notifications de cette application dans les réglages du téléphone.</p></div>';
+  return h;
+}
+async function abonner(clic) {
+  try {
+    if (clic) { const p = await Notification.requestPermission(); if (p !== 'granted') { rendre(); return; } }
+    if (window.MOCK) { if (clic) toast('Alertes activées (aperçu : aucune notification réelle).'); rendre(); return; }
+    if (!window.firebase || !CFG.vapidKey) throw new Error("les notifications ne sont pas encore configurées");
+    if (!firebase.apps.length) firebase.initializeApp(CFG.firebase);
+    const reg = swReg || await navigator.serviceWorker.ready;
+    const t = await firebase.messaging().getToken({ vapidKey: CFG.vapidKey, serviceWorkerRegistration: reg });
+    let deja = ''; try { deja = localStorage.getItem('jeton') || ''; } catch (e) {}
+    const cle = t + JSON.stringify(CODES);
+    if (t && cle !== deja) { const ua = IOS ? 'iPhone' : /Android/.test(navigator.userAgent) ? 'Android' : 'Autre'; await Promise.all(HIST.filter(h => CODES[h.id]).map(h => rpc('jeton', { t: t, ua: ua }, h.id, CODES[h.id]).catch(() => {}))); try { localStorage.setItem('jeton', cle); } catch (e) {} }
+    if (clic) toast('Alertes activées.');
+  } catch (e) { if (clic) toast("Impossible d'activer les alertes : " + e.message); }
+  if (clic) rendre();
+}
+
+const VUES = {
+  dossier() {
+    if (ouvert) {
+      const p = V.pieces.find(x => x.id === ouvert);
+      setTimeout(() => { marquer([p]); for (let i = 0; i < (p.media || 0); i++) charger('piece', p.id + '#' + i); });
+      return RET + '<article class="papier"><div class="src">' + esc(p.source) + '</div><h2>' + esc(p.titre) + '</h2>' + Array.from({ length: p.media || 0 }, (_, i) => '<div class="med" data-med="piece' + p.id + '#' + i + '">Chargement…</div>').join('') +
+        (p.type === 'audio' ? (p.media ? '' : '<button class="btn" data-lire="' + p.id + '">Écouter le message</button>') + '<p>' + esc(p.contenu) + '</p>' : p.contenu) + '</article>' + partager(p);
+    }
+    const ps = V.pieces.filter(p => p.type !== 'messages'), neufs = V.pieces.filter(p => !p.vu).length;
+    let h = tete() + '<section class="etat"><h2>' + (V.verdict ? 'Affaire close' : neufs ? (neufs > 1 ? neufs + ' éléments à découvrir' : 'Un élément à découvrir') : 'Vous êtes à jour') + '</h2><p>' +
+      (V.verdict ? 'Le dossier reste consultable.' : V.prochaine ? 'Prochaine arrivée ' + quand(V.prochaine) + '.' : V.verdictOuvert ? 'Le dossier est complet. À vous de conclure.' : '') + '</p></section>' + bandeau();
+    [...new Set(ps.map(p => p.jour))].sort((a, b) => b - a).forEach(j => {
+      h += '<h3 class="jour">Jour ' + j + '</h3>' + ps.filter(p => p.jour === j).reverse().map(p => '<button class="lg' + (p.vu ? '' : ' neuf') + '" data-piece="' + p.id + '"><span class="pt"></span><span><b>' + esc(p.titre) + '</b><small>' + esc(p.source) + '</small></span>' + (p.demande ? '<time>À votre demande</time>' : '') + '</button>').join('');
+    });
+    if (V.test) h += '<section class="test"><p>Mode test. Ces boutons disparaissent quand MODE_TEST est sur NON.</p>' + (V.prochaine ? '<button class="btn sec" data-go="suivant">Passer à la prochaine arrivée</button>' : '') + '<button class="btn sec" data-go="zero">Recommencer la partie</button></section>';
+    return h;
+  },
+  messages() {
+    const F = fils();
+    if (ouvert) {
+      const f = F.find(x => x.k === ouvert); setTimeout(() => marquer(f.ps));
+      return RET + '<h2 style="font-size:28px">' + esc(f.nom) + '</h2><p style="color:var(--g)">' + esc(f.tel) + '</p><div class="fil">' + f.ps.map(p => p.contenu.split('\n').filter(Boolean).map(l => { const m = l.split('|'); return m[0] === 'jour' ? '<div class="j">' + esc(m[1]) + '</div>' : '<div class="bu ' + (m[0] === 'moi' ? 'moi' : '') + '">' + esc(m.slice(2).join('|')) + '<small>' + esc(m[1]) + '</small></div>'; }).join('')).join('') + '</div>' + partager(f.ps[f.ps.length - 1], f.nom);
+    }
+    if (!F.length) return tete() + '<p class="vide">Aucun message pour le moment.</p>';
+    return tete() + [...new Set(F.map(f => f.tel))].map(t => '<h3 class="jour">' + esc(t) + '</h3>' + F.filter(f => f.tel === t).map(f => {
+      const l = f.ps[f.ps.length - 1].contenu.trim().split('\n').pop().split('|');
+      return '<button class="lg' + (f.ps.some(p => !p.vu) ? ' neuf' : '') + '" data-fil="' + esc(f.k) + '"><span class="av">' + esc(ini(f.nom)) + '</span><span><b>' + esc(f.nom) + '</b><small>' + (l[0] === 'moi' ? 'Envoyé : ' : '') + esc(l.slice(2).join('|')) + '</small></span><span class="pt"></span></button>';
+    }).join('')).join('');
+  },
+  fil() {
+    const L = V.fil || [], der = L.reduce((m, x) => Math.max(m, x.n), 0);
+    if (der > V.filVu) setTimeout(() => { V.filVu = der; appel('filvu', der, null, true); barre(); pastille(); });
+    const piece = id => { const p = (V.pieces || []).find(x => x.id === id); return p ? '<button class="rf" data-' + (p.type === 'messages' ? 'fil="' + esc(p.source + '|' + p.titre) : 'piece="' + p.id) + '">📎 <b>' + esc(p.titre) + '</b></button>' : ''; };
+    let h = tete() + '<section class="etat"><h2>Équipe</h2><p>' + (V.equipiers && V.equipiers.length ? 'Avec ' + esc(V.equipiers.join(', ')) + '. Le capitaine peut aussi vous écrire ici.' : 'Le capitaine peut vous écrire ici.') + '</p></section>';
+    h += '<div class="filw">' + (L.length ? L.map(m => '<div class="fm' + (m.moi ? ' moi' : m.mj ? ' mj' : '') + '"><span class="a">' + esc(m.auteur) + '</span>' + (m.piece ? piece(m.piece) : '') + esc(m.texte) + '<small>' + (jourCle(m.ts) === jourCle(Date.now()) ? '' : new Date(m.ts).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' }) + ', ') + heure(m.ts) + '</small></div>').join('') : '<p class="vide">Personne n\'a encore écrit. Partagez une piste !</p>') + '</div>';
+    const pp = partage && (V.pieces || []).find(x => x.id === partage);
+    h += '<div class="saisie">' + (pp ? '<div class="ctx"><span>📎 ' + esc(pp.titre) + '</span><button data-go="sanspj">Retirer</button></div>' : '') + '<div><textarea id="msg" rows="1" placeholder="Écrire à l\'équipe…" aria-label="Message à l\'équipe">' + esc(brouillon) + '</textarea><button data-go="envoyer" aria-label="Envoyer"><svg viewBox="0 0 24 24"><path d="M4 12l16-8-6 16-2-7z"/></svg></button></div></div>';
+    setTimeout(() => scrollTo(0, document.body.scrollHeight));
+    return h;
+  },
+  suspects() {
+    const av = s => { if (s.photo) setTimeout(() => charger('suspect', s.id)); return '<span class="av"' + (s.photo ? ' data-med="suspect' + s.id + '"' : '') + '>' + esc(ini(s.nom)) + '</span>'; };
+    const eq = V.equipiers && V.equipiers.length;
+    if (ouvert) { const s = V.suspects.find(x => x.id === ouvert);
+      return RET + '<div class="prof">' + av(s) + '<div><h2>' + esc(s.nom) + '</h2><p>' + esc(s.age) + ' ans. ' + esc(s.role) + '</p></div></div>' +
+        '<div class="stats" role="group" aria-label="Statut">' + Object.keys(ST).map(k => '<button class="stb ' + k + (s.statut === k ? ' on' : '') + '" data-st="' + k + '" aria-pressed="' + (s.statut === k) + '">' + ST[k][0] + ' ' + ST[k][1] + '</button>').join('') + '</div>' +
+        (eq ? '<p class="g petit">Statut commun à toute l\'équipe.</p>' : '') +
+        '<p>' + s.fiche + '</p><h3 class="st">Sa déposition</h3><p class="depo">' + s.depo + '</p>' +
+        '<h3 class="st">Ma note</h3><textarea id="note" class="champ notes" rows="4" placeholder="Ce que vous avez remarqué, ce qui ne colle pas…" aria-label="Ma note sur ' + esc(s.nom) + '">' + esc(s.note) + '</textarea><p class="g petit" id="noteok">Visible par vous seul.</p>'; }
+    const ordre = { coupable: 0, suspect: 1, creuser: 2, '': 3, innocent: 4 };
+    const L = V.suspects.slice().sort((x, y) => ordre[x.statut] - ordre[y.statut]);
+    return tete() + '<p class="g petit" style="margin:14px 0 0">Touchez un suspect pour lui donner un statut.</p><div style="margin-top:4px">' + L.map(s => '<button class="lg' + (s.statut === 'innocent' ? ' inno' : '') + '" data-sus="' + s.id + '">' + av(s) + '<span><b>' + esc(s.nom) + '</b><small>' + esc(s.age) + ' ans, ' + esc(s.role.toLowerCase()) + (s.note ? ' · 📝' : '') + '</small></span>' + (s.statut ? '<i class="pst ' + s.statut + '">' + ST[s.statut][0] + ' ' + ST[s.statut][1] + '</i>' : '') + '</button>').join('') + '</div>';
+  },
+  action() {
+    const fait = V.actionDuJour, a = V.actions.find(x => x.id === fait);
+    let h = tete() + '<section class="etat"><h2>' + (!V.actionsOuvertes ? 'Les enquêtes de terrain sont terminées' : fait ? 'La mission du jour est partie' : "Une seule mission aujourd'hui") + '</h2><p>' + (!V.actionsOuvertes ? "Il ne reste plus qu'à conclure." : fait ? (a.par && a.par !== V.prenom ? 'Choisie par ' + esc(a.par) + '. ' : '') + 'Rapport ' + quand(a.pris) + '.' : (V.equipiers && V.equipiers.length ? "Une mission pour toute l'équipe : mettez-vous d'accord dans le fil. " : '') + 'Le rapport arrivera demain matin.') + '</p></section>';
+    let grp = '';
+    h += V.actions.map(x => {
+      const tit = x.detail !== grp ? '<h3 class="jour">' + esc(grp = x.detail) + '</h3>' : '';
+      const libre = V.actionsOuvertes && !fait && !x.pris;
+      if (choisi === x.id && libre) return tit + '<div class="act pris"><b>' + esc(x.lib) + '</b><small>' + esc(x.detail) + '</small><button class="btn" data-envoyer="' + x.id + '">Confirmer la mission</button></div>';
+      return tit + '<button class="act' + (x.pris ? ' pris' : '') + '" data-act="' + x.id + '"' + (libre ? '' : ' disabled') + '><b>' + esc(x.lib) + '</b><small>' + (x.pris ? (x.pris <= V.now ? 'Rapport versé au dossier' : 'Mission en cours') + (x.par && x.par !== V.prenom ? ' · choisie par ' + esc(x.par) : '') : 'Disponible') + '</small></button>';
+    }).join('');
+    if (V.indice !== null && !V.verdict) h += '<h3 class="st">Vous bloquez ?</h3>' + (V.indice ? '<p>' + esc(V.indice) + '</p>' : '<button class="btn sec" data-go="indice">Demander un coup de pouce</button>');
+    return h;
+  },
+  verdict() {
+    if (V.verdict) { const r = V.verdict; return tete() + '<div class="tampon ' + (r.qui ? 'ok">' + (r.score === r.total ? 'Affaire résolue' : 'Coupable démasqué') : 'ko">Mauvaise piste') + '</div><p>' + r.score + ' bonne' + (r.score > 1 ? 's' : '') + ' réponse' + (r.score > 1 ? 's' : '') + ' sur ' + r.total + '.</p>' + r.detail.map(d => '<div class="rep"><b>' + esc(d.q) + '</b><p class="' + (d.ok ? 'ok' : 'ko') + '">' + (d.ok ? 'Juste : ' : 'Vous avez répondu : ') + esc(d.rep) + '</p>' + (d.ok ? '' : '<p>La réponse : ' + esc(d.bon) + '</p>') + '<p class="g">' + esc(d.exp) + '</p></div>').join('') + (r.rapport ? '<h3 class="st">Ce qui s\'est vraiment passé</h3>' + r.rapport : '') + suite(r); }
+    if (!V.verdictOuvert) return tete() + '<section class="etat"><h2>Les conclusions s\'ouvrent le jour ' + V.duree + '</h2><p>Vous signerez ici vos conclusions quand le dossier sera complet.</p></section>';
+    const plein = V.questions.every(q => reps[q.id]);
+    return tete() + '<section class="etat"><h2>Vos conclusions</h2><p>Un seul essai' + (V.equipiers && V.equipiers.length ? ' pour chaque enquêteur : comparez vos réponses dans le fil avant de signer.' : '.') + '</p></section>' + V.questions.map(q => '<fieldset><legend>' + esc(q.q) + '</legend>' + q.choix.map(c => '<label><input type="radio" name="' + q.id + '" value="' + esc(c) + '"' + (reps[q.id] === c ? ' checked' : '') + '><span>' + esc(c) + '</span></label>').join('') + '</fieldset>').join('') + '<button class="btn" id="signer" data-go="signer"' + (plein ? '' : ' disabled') + '>Signer</button>';
+  }
+};
+function suite(r) {
+  let h = '';
+  const f = r.fin && V.pieces.find(p => p.id === r.fin);
+  if (f) h += '<h3 class="st">La suite</h3><button class="act pris" data-piece="' + f.id + '"><b>' + esc(f.titre) + '</b><small>' + esc(f.source) + '</small></button>';
+  if (V.choix) h += V.choix.fait ? '<p class="g" style="margin-top:14px">Choix de l\'équipe : ' + esc(V.choix.fait) + '. La dernière scène est dans votre dossier.</p>'
+    : '<h3 class="st">' + esc(V.choix.q) + '</h3><p class="g">Un seul choix, pour toute l\'équipe.</p>' + V.choix.options.map(o => '<button class="btn sec" style="margin-bottom:10px" data-choix="' + esc(o) + '">' + esc(o) + '</button>').join('');
+  return h;
+}
+function partager(p) { return V.equipiers && V.equipiers.length ? '<button class="part" data-partager="' + p.id + '">Partager à l\'équipe</button>' : ''; }
+function ecranCode(msg) {
+  H = null; $('#nav').hidden = true;
+  $('#app').innerHTML = (Object.keys(CODES).length ? '<button class="ret" data-go="menu">‹ Mes enquêtes</button>' : '') + '<div class="att"><h1>Dossier confidentiel</h1><p>' + esc(msg || "Entrez le code d'enquêteur que vous avez reçu.") + '</p><input id="cd" class="code" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="8" aria-label="Code d\'enquêteur"><button class="btn" data-go="entrer">Ouvrir le dossier</button></div>';
+}
+function accueil(msg) {
+  H = null; V = null; ouvert = null; onglet = 'dossier';
+  const ids = HIST.filter(h => CODES[h.id]).map(h => h.id);
+  if (!ids.length) return ecranCode(msg);
+  if (HIST.length === 1 && !msg) return entrer(ids[0]);
+  rendreMenu(msg);
+  ids.forEach(id => rpc('lire', null, id, CODES[id]).then(v => {
+    if (v && v.refus) { delete CODES[id]; garderCodes(); } else { APERCUS[id] = v; compter(id, v); }
+    if (H === null) { rendreMenu(msg); pastille(); }
+  }).catch(() => {}));
+}
+function rendreMenu(msg) {
+  $('#nav').hidden = true;
+  const L = HIST.filter(h => CODES[h.id]);
+  $('#app').innerHTML = '<header class="tete"><div><h1>Mes enquêtes</h1><small>' + L.length + ' dossier' + (L.length > 1 ? 's' : '') + ' en cours</small></div></header>' + (msg ? '<p class="etat">' + esc(msg) + '</p>' : '') +
+    '<div class="menu">' + L.map(h => { const v = APERCUS[h.id], n = NB[h.id] || 0;
+      return '<button class="jaq" data-hist="' + esc(h.id) + '"' + (h.fond ? ' style="background-image:linear-gradient(180deg,#0b071400 25%,#0b0714ee 85%),url(' + esc(h.fond) + ')"' : '') + '><span class="jt">' + esc(v ? v.titre : h.titre) + '</span><span class="js">' + esc(v ? v.lieu : (h.sous || '')) + '</span><span class="jj">' +
+        (!v ? 'Ouverture…' : v.verdict ? 'Affaire close' : v.jour < 1 ? 'Commence le ' + esc(v.debut) : 'Jour ' + Math.min(v.jour, v.duree) + ' sur ' + v.duree) + '</span>' + (n ? '<i>' + n + (n > 1 ? ' nouveautés' : ' nouveauté') + '</i>' : '') + '</button>'; }).join('') +
+    '</div><button class="btn sec" data-go="ajouter">Ajouter une enquête avec un code</button><div style="height:18px"></div>' + bandeau();
+}
+function entrer(id) {
+  H = id; CODE = CODES[id]; V = APERCUS[id] || null; onglet = P.get('vue') === 'fil' && P.get('h') === id ? 'fil' : 'dossier'; ouvert = null; choisi = null;
+  if (V && !V.refus) rendre(); else { $('#nav').hidden = true; $('#app').innerHTML = '<div class="att">Ouverture du dossier…</div>'; }
+  appel('lire'); scrollTo(0, 0);
+}
+function essayer(c, i) { // cherche à quelle enquête appartient ce code
+  i = i || 0; const h = HIST[i];
+  if (!h) return ecranCode('Ce code ne correspond à aucune enquête.');
+  rpc('lire', null, h.id, c).then(v => { if (v && !v.refus) { CODES[h.id] = c; garderCodes(); APERCUS[h.id] = v; if (PUSH && Notification.permission === 'granted') abonner(false); entrer(h.id); } else essayer(c, i + 1); })
+    .catch(() => essayer(c, i + 1));
+}
+function ecranProfil() {
+  $('#nav').hidden = true;
+  if (!ecChoisi) ecChoisi = V.profil.ecusson;
+  const nom = V.profil.nom || V.prenom || '';
+  $('#app').innerHTML = (HIST.length > 1 ? '<button class="ret" data-go="menu">‹ Mes enquêtes</button>' : '') + '<header class="tete"><div><h1>' + esc(V.titre) + '</h1><small>' + esc(V.lieu) + '</small></div></header>' +
+    '<section class="etat"><h2>Votre arrivée</h2><p>Votre nom figurera sur le bail et dans les messages. Votre écusson aussi.</p></section>' +
+    '<label class="lab" for="pnom">Votre nom</label><input id="pnom" class="champ" maxlength="30" autocomplete="name" value="' + esc(nom) + '">' +
+    '<p class="lab">Votre écusson</p><div class="ecus">' + V.ecussons.map(x => '<button class="ecu' + (ecChoisi === x ? ' on' : '') + '" data-ec="' + esc(x) + '" aria-pressed="' + (ecChoisi === x) + '">' + esc(x) + '</button>').join('') + '</div>' +
+    '<button class="btn" data-go="profil"' + (ecChoisi ? '' : ' disabled') + '>Entrer dans la résidence</button>';
+}
+function rendre() {
+  if (!H) return accueil();
+  if (!V) return;
+  if (V.ecussons && V.ecussons.length && !V.profil.ecusson) return ecranProfil();
+  if (V.jour < 1 && onglet !== 'fil') { $('#nav').hidden = true; $('#app').innerHTML = (HIST.length > 1 ? '<button class="ret" data-go="menu">‹ Mes enquêtes</button>' : '') + '<div class="att"><h1>Bonjour ' + esc(V.prenom) + '</h1><p>Le dossier s\'ouvre le ' + esc(V.debut) + '.</p></div>' + bandeau(); pastille(); return; }
+  if (onglets().indexOf(onglet) < 0) onglet = 'dossier';
+  const t = $('#msg'); if (t) brouillon = t.value;
+  $('#app').innerHTML = VUES[onglet](); barre(); pastille();
+}
+function aller(t, o) { try { speechSynthesis.cancel(); } catch (e) {} onglet = t; ouvert = o || null; choisi = null; rendre(); if (t !== 'fil') scrollTo(0, 0); }
+document.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
+  if (d.hist) entrer(d.hist);
+  else if (d.ec) { ecChoisi = d.ec; const n = $('#pnom') && $('#pnom').value; ecranProfil(); if (n != null) $('#pnom').value = n; }
+  else if (d.go === 'profil') { const n = ($('#pnom').value || '').trim(); if (!n) return toast('Indiquez votre nom.'); appel('profil', { nom: n, ecusson: ecChoisi }, () => { ecChoisi = ''; scrollTo(0, 0); }); }
+  else if (d.go === 'menu') { try { speechSynthesis.cancel(); } catch (x) {} accueil(); scrollTo(0, 0); }
+  else if (d.go === 'ajouter') ecranCode();
+  else if (d.tab) aller(d.tab);
+  else if (d.piece) aller('dossier', d.piece);
+  else if (d.fil) aller('messages', d.fil);
+  else if (d.sus) aller('suspects', d.sus);
+  else if (d.act) { choisi = d.act; rendre(); }
+  else if (d.st) { const s = V.suspects.find(x => x.id === ouvert), n = s.statut === d.st ? '' : d.st; s.statut = n; const t = $('#note') && $('#note').value; rendre(); if (t != null) $('#note').value = t; appel('statut', { id: s.id, s: n }, null, true); }
+  else if (d.choix) appel('choix', d.choix, () => scrollTo(0, 0));
+  else if (d.envoyer) appel('action', d.envoyer, () => { choisi = null; });
+  else if (d.partager) { partage = d.partager; aller('fil'); setTimeout(() => $('#msg') && $('#msg').focus(), 50); }
+  else if (d.lire) { const p = V.pieces.find(x => x.id === d.lire); if (!('speechSynthesis' in window)) return toast("La lecture à voix haute n'est pas disponible ici."); speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(String(p.contenu).replace(/\[[^\]]*\]/g, ' ').replace(/<[^>]+>/g, ' ')); u.lang = 'fr-FR'; u.rate = .95; speechSynthesis.speak(u); }
+  else if (d.go === 'retour') aller(onglet);
+  else if (d.go === 'relire') appel('lire');
+  else if (d.go === 'alertes') abonner(true);
+  else if (d.go === 'installer') { installEvt.prompt(); installEvt.userChoice.finally(() => { installEvt = null; rendre(); }); }
+  else if (d.go === 'sanspj') { partage = null; rendre(); }
+  else if (d.go === 'envoyer') {
+    const t = ($('#msg').value || '').trim(); if (!t) return;
+    brouillon = ''; $('#msg').value = ''; const pj = partage; partage = null;
+    V.fil.push({ n: -1, ts: Date.now(), moi: true, auteur: V.prenom, texte: t, piece: pj }); rendre();
+    appel('ecrire', { t: t, p: pj }, null, true).then(() => { if (onglet === 'fil') rendre(); });
+  }
+  else if (d.go === 'entrer') { const c = propre($('#cd').value); if (!c) return; $('#app').innerHTML = '<div class="att">Recherche du dossier…</div>'; essayer(c); }
+  else if (d.go === 'signer') appel('requisitoire', reps, () => scrollTo(0, 0));
+  else if (d.go === 'zero') { reps = {}; appel('zero', null, () => scrollTo(0, 0)); }
+  else if (d.go === 'suivant') appel('suivant', null, () => scrollTo(0, 0));
+  else if (d.go) appel(d.go);
+});
+document.addEventListener('click', e => { // photo en grand
+  const im = e.target.closest('.med img'); if (im) { const z = document.createElement('div'); z.className = 'zoom'; z.innerHTML = '<img alt="" src="' + im.src + '">'; z.onclick = () => z.remove(); document.body.appendChild(z); }
+});
+document.addEventListener('change', e => { if (e.target.type === 'radio') { reps[e.target.name] = e.target.value; $('#signer').disabled = !V.questions.every(q => reps[q.id]); } });
+let noteT = null;
+document.addEventListener('input', e => {
+  if (e.target.id === 'note') { const s = V.suspects.find(x => x.id === ouvert), t = e.target.value; s.note = t; $('#noteok').textContent = 'Enregistrement…'; clearTimeout(noteT);
+    noteT = setTimeout(() => rpc('note', { id: s.id, t: t }).then(() => { const o = $('#noteok'); if (o) o.textContent = 'Note enregistrée. Visible par vous seul.'; }).catch(() => toast("La note n'a pas pu être enregistrée.")), 900); } if (e.target.id === 'msg') { e.target.style.height = 'auto'; e.target.style.height = Math.min(e.target.scrollHeight, 120) + 'px'; } });
+document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.id === 'cd') { e.preventDefault(); document.querySelector('[data-go=entrer]').click(); } });
+let vuA = Date.now();
+document.addEventListener('visibilitychange', () => { if (document.hidden || Date.now() - vuA < 15000) return; vuA = Date.now(); if (!H) { if ($('.menu')) accueil(); } else if (V && !ouvert) appel('lire', null, null, onglet === 'fil' || onglet === 'verdict'); });
+setInterval(() => { if (!document.hidden && H && onglet === 'fil' && V) appel('lire', null, null, true).then(() => { if (onglet === 'fil' && !($('#msg') && $('#msg').value)) rendre(); }); }, 10000);
+addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; if (V) rendre(); });
+if ('serviceWorker' in navigator && !window.MOCK) {
+  navigator.serviceWorker.register('sw.js').then(r => { swReg = r; if (PUSH && Notification.permission === 'granted') abonner(false); }).catch(() => {});
+  navigator.serviceWorker.addEventListener('message', ev => {
+    const m = typeof ev.data === 'object' && ev.data ? ev.data : { type: ev.data };
+    if (m.h && m.h !== H && hist(m.h) && CODES[m.h]) { if (m.type === 'clic') { onglet = 'dossier'; entrer(m.h); if (m.fil) aller('fil'); } else if (!H) accueil(); return; }
+    if (!H) return accueil();
+    if (m.fil) aller('fil'); else if (!ouvert) appel('lire', null, null, onglet === 'fil');
+  });
+}
+(function demarrer() {
+  const j = propre(P.get('j')), h = P.get('h');
+  if (j && h && hist(h)) { CODES[h] = j; garderCodes(); entrer(h); }
+  else if (j && !Object.values(CODES).includes(j)) { $('#app').innerHTML = '<div class="att">Recherche du dossier…</div>'; essayer(j); }
+  else if (h && CODES[h]) entrer(h);
+  else accueil();
+})();
+</script>
+</body></html>
